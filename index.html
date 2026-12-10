@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mutiara Nasehat Qur'an & Sunnah</title>
+  <meta name="description" content="Kumpulan Mutiara Nasehat Islami berlandaskan Al-Qur'an dan Sunnah yang shahih dengan tampilan corak indah dan fitur interaktif.">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Outfit, Noto Naskh Arabic, Scheherazade New & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Tailwind Config & Custom Colors -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+            arabic: ['"Noto Naskh Arabic"', '"Scheherazade New"', '"Amiri"', 'serif']
+          },
+          colors: {
+            gold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+              800: '#92400e',
+              900: '#78350f',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Themes and Pattern Variables */
+    :root {
+      --primary: #064e3b;
+      --primary-light: #059669;
+      --primary-dark: #022c22;
+      --accent: #d97706;
+      --accent-glow: rgba(217, 119, 6, 0.35);
+      --bg-base: #062319;
+      --bg-surface: #0a3325;
+      --bg-surface-elevated: #0f4633;
+      --bg-card: rgba(10, 51, 37, 0.85);
+      --card-border: rgba(217, 119, 6, 0.3);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --arabic-color: #fef08a;
+      --pattern-color: #d97706;
+      --pattern-opacity: 0.12;
+    }
+
+    /* TEMA 1: Zamrud Madinah & Emas (Default) */
+    [data-theme="emerald"] {
+      --primary: #064e3b;
+      --primary-light: #059669;
+      --primary-dark: #022c22;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.4);
+      --bg-base: #032015;
+      --bg-surface: #063223;
+      --bg-surface-elevated: #0d4a34;
+      --bg-card: rgba(6, 50, 35, 0.88);
+      --card-border: rgba(245, 158, 11, 0.32);
+      --text-main: #f8fafc;
+      --text-muted: #a7f3d0;
+      --arabic-color: #fef08a;
+      --pattern-color: #f59e0b;
+    }
+
+    /* TEMA 2: Lazuardi Malam (Sapphire Midnight & Silver Star) */
+    [data-theme="sapphire"] {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-dark: #0f172a;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.4);
+      --bg-base: #070d19;
+      --bg-surface: #0f172a;
+      --bg-surface-elevated: #1e293b;
+      --bg-card: rgba(15, 23, 42, 0.88);
+      --card-border: rgba(56, 189, 248, 0.32);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --arabic-color: #bae6fd;
+      --pattern-color: #38bdf8;
+    }
+
+    /* TEMA 3: Batik Nusantara (Terracotta & Sandalwood) */
+    [data-theme="batik"] {
+      --primary: #78350f;
+      --primary-light: #b45309;
+      --primary-dark: #451a03;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.4);
+      --bg-base: #1c0f07;
+      --bg-surface: #2e170c;
+      --bg-surface-elevated: #452112;
+      --bg-card: rgba(46, 23, 12, 0.88);
+      --card-border: rgba(245, 158, 11, 0.35);
+      --text-main: #fffbeb;
+      --text-muted: #fde68a;
+      --arabic-color: #fef3c7;
+      --pattern-color: #d97706;
+    }
+
+    /* TEMA 4: Kraton Khilafah (Royal Burgundy & Rose Gold) */
+    [data-theme="ruby"] {
+      --primary: #831843;
+      --primary-light: #be185d;
+      --primary-dark: #500724;
+      --accent: #fb7185;
+      --accent-glow: rgba(251, 113, 133, 0.4);
+      --bg-base: #1f0511;
+      --bg-surface: #330b1e;
+      --bg-surface-elevated: #4c112d;
+      --bg-card: rgba(51, 11, 30, 0.88);
+      --card-border: rgba(251, 113, 133, 0.35);
+      --text-main: #fff1f2;
+      --text-muted: #fecdd3;
+      --arabic-color: #ffe4e6;
+      --pattern-color: #fb7185;
+    }
+
+    /* TEMA 5: Pasir Sahil / Cahaya Terang (Luxury Light Ivory) */
+    [data-theme="light"] {
+      --primary: #065f46;
+      --primary-light: #047857;
+      --primary-dark: #064e3b;
+      --accent: #b45309;
+      --accent-glow: rgba(180, 83, 9, 0.25);
+      --bg-base: #fcfbf7;
+      --bg-surface: #f4f0e6;
+      --bg-surface-elevated: #ede6d6;
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(180, 83, 9, 0.3);
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --arabic-color: #064e3b;
+      --pattern-color: #b45309;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* PATTERN BACKGROUNDS (CORAK) */
+    .pattern-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--pattern-opacity);
+      transition: opacity 0.3s ease;
+    }
+
+    /* Corak 1: Bintang Geometri Islami (Arabesque Girih) */
+    .pattern-arabesque {
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f59e0b' stroke-width='1.2' stroke-opacity='0.9'%3E%3Cpath d='M40 0 L48 24 L72 16 L56 36 L78 50 L52 52 L56 78 L38 60 L24 76 L28 50 L2 48 L22 34 L8 14 L32 22 Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M0 40 L80 40 M40 0 L40 80' stroke-dasharray='3 3'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+    }
+
+    /* Corak 2: Batik Kawung Nusantara */
+    .pattern-kawung {
+      background-image: url("data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f59e0b' stroke-width='1.3' stroke-opacity='0.9'%3E%3Cellipse cx='35' cy='18' rx='9' ry='16' transform='rotate(0 35 18)'/%3E%3Cellipse cx='35' cy='52' rx='9' ry='16' transform='rotate(0 35 52)'/%3E%3Cellipse cx='18' cy='35' rx='16' ry='9' transform='rotate(0 18 35)'/%3E%3Cellipse cx='52' cy='35' rx='16' ry='9' transform='rotate(0 52 35)'/%3E%3Ccircle cx='35' cy='35' r='5' fill='%23f59e0b' fill-opacity='0.25'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='70' cy='0' r='6'/%3E%3Ccircle cx='0' cy='70' r='6'/%3E%3Ccircle cx='70' cy='70' r='6'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 70px 70px;
+    }
+
+    /* Corak 3: Mozaik Bintang Maroko (Moroccan Lattice) */
+    .pattern-lattice {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f59e0b' stroke-width='1' stroke-opacity='0.8'%3E%3Crect x='10' y='10' width='40' height='40' transform='rotate(45 30 30)'/%3E%3Crect x='18' y='18' width='24' height='24' transform='rotate(0 30 30)'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 60px 60px;
+    }
+
+    /* Corak 4: Damask Khilafah */
+    .pattern-damask {
+      background-image: url("data:image/svg+xml,%3Csvg width='90' height='90' viewBox='0 0 90 90' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f59e0b' stroke-width='1.2' stroke-opacity='0.8'%3E%3Cpath d='M45 10 C30 25, 20 40, 45 75 C70 40, 60 25, 45 10 Z'/%3E%3Cpath d='M45 25 C38 35, 32 45, 45 60 C58 45, 52 35, 45 25 Z'/%3E%3Ccircle cx='45' cy='45' r='5' fill='%23f59e0b' fill-opacity='0.3'/%3E%3Cpath d='M0 45 Q22 25 45 45 Q68 65 90 45'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 90px 90px;
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 36px -10px rgba(0,0,0,0.45);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 48px -12px var(--accent-glow);
+    }
+
+    /* Gold Border Accent */
+    .gold-frame {
+      position: relative;
+    }
+    .gold-frame::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      padding: 2px;
+      background: linear-gradient(135deg, #f59e0b, #d97706, #fbbf24, #78350f);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Shimmer Effect */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-gold {
+      background: linear-gradient(90deg, #f59e0b 0%, #fef08a 50%, #f59e0b 100%);
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* Floating Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Pulse Glow */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
+      50% { box-shadow: 0 0 30px rgba(245, 158, 11, 0.55); }
+    }
+    .pulse-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #fbbf24;
+    }
+
+    /* Reading Progress Bar */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #10b981);
+      z-index: 100;
+      width: 0%;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Arabic Typography & Non-Colliding Harakat Spacing */
+    .font-arabic {
+      font-family: "Noto Naskh Arabic", "Scheherazade New", "Amiri", serif;
+      line-height: 2.35 !important;
+      letter-spacing: 0 !important;
+      word-spacing: 0.08em;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .arabic-prose {
+      line-height: 2.45 !important;
+      padding-block: 0.45rem;
+      overflow-wrap: break-word;
+      font-weight: 500;
+    }
+
+    .arabic-card-preview {
+      line-height: 2.15 !important;
+      padding-block: 0.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .arabic-logo,
+    .arabic-ornament {
+      line-height: 1 !important;
+      word-spacing: normal;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-100 selection:bg-amber-500 selection:text-white" data-theme="emerald">
+
+  <!-- Pattern Background Layer -->
+  <div id="pattern-layer" class="pattern-overlay pattern-arabesque"></div>
+
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl border-b border-white/10 transition-colors duration-300" style="background-color: rgba(var(--bg-surface), 0.85);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-amber-400 border border-amber-500/40 shadow-lg shadow-amber-500/10 group-hover:scale-105 transition-transform duration-300" style="background: var(--bg-surface-elevated);">
+          <span class="font-arabic arabic-logo text-2xl font-bold select-none text-amber-400" lang="ar" dir="rtl">ن</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight font-display shimmer-gold">NASEHAT</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-300 uppercase tracking-wider">32 Mutiara</span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">Qur'an & Sunnah · Penyejuk Jiwa</p>
+        </div>
+      </a>
+
+      <!-- Quick Search Bar (Desktop) -->
+      <div class="hidden md:flex items-center flex-1 max-w-md mx-6">
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input 
+            type="text" 
+            id="global-search" 
+            placeholder="Cari nasehat, dalil, adab, tema..." 
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-white/15 bg-black/25 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-500/20 transition-all">
+          <button id="search-clear-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Controls: Theme Selector, Favorites, Tasbih, Admin -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        
+        <!-- Theme & Corak Switcher Button -->
+        <button id="theme-menu-btn" title="Ganti Tema & Corak" class="p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 hover:border-amber-400/50 transition-all text-amber-400 flex items-center gap-1.5 text-xs font-semibold">
+          <i data-lucide="palette" class="w-4 h-4"></i>
+          <span class="hidden lg:inline">Tema Corak</span>
+        </button>
+
+        <!-- Bookmark / Favorites Filter Button -->
+        <button id="favorites-toggle-btn" title="Nasehat Tersimpan" class="p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 transition-all text-slate-200 hover:text-amber-300 relative">
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+          <span id="fav-badge-count" class="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden shadow-md">0</span>
+        </button>
+
+        <!-- Tasbih Digital Button -->
+        <button id="tasbih-open-btn" title="Tasbih Digital" class="p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 transition-all text-slate-200 hover:text-amber-300">
+          <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+        </button>
+
+        <!-- Admin Panel Button -->
+        <button id="admin-login-btn" title="Admin Panel" class="px-3.5 py-2.5 rounded-xl border border-amber-500/50 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-bold flex items-center gap-2 transition-all">
+          <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
+          <span class="hidden sm:inline" id="admin-btn-text">Admin</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Search Bar (Below Header) -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative w-full">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input 
+          type="text" 
+          id="global-search-mobile" 
+          placeholder="Cari nasehat, hadits, seri..." 
+          class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-white/15 bg-black/25 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-amber-400">
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ==================== THEME & CORAK MODAL ==================== -->
+  <div id="theme-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+    <div class="glass-card rounded-3xl p-6 max-w-lg w-full border border-amber-500/40 relative transform scale-95 transition-transform duration-300" id="theme-modal-card">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl bg-amber-500/20 text-amber-400">
+            <i data-lucide="palette" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-white">Pilih Tema & Corak Islami</h3>
+            <p class="text-xs text-slate-400">Personalisasi estetika tampilan sesuai kenyamanan Anda</p>
+          </div>
+        </div>
+        <button id="theme-close-btn" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Color Palettes -->
+      <div class="mt-5">
+        <label class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-2.5">1. Palet Warna Utama</label>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          
+          <button data-set-theme="emerald" class="theme-choice-btn p-3 rounded-2xl border text-left flex items-center gap-3 transition-all border-amber-500 bg-emerald-950/60 hover:scale-[1.02]">
+            <span class="w-7 h-7 rounded-full bg-emerald-600 border-2 border-amber-400 shadow flex-shrink-0"></span>
+            <div>
+              <div class="text-xs font-bold text-white">Zamrud Madinah</div>
+              <div class="text-[10px] text-emerald-300">Hijau & Emas</div>
+            </div>
+          </button>
+
+          <button data-set-theme="sapphire" class="theme-choice-btn p-3 rounded-2xl border border-white/10 text-left flex items-center gap-3 transition-all bg-slate-900/60 hover:scale-[1.02]">
+            <span class="w-7 h-7 rounded-full bg-blue-700 border-2 border-sky-400 shadow flex-shrink-0"></span>
+            <div>
+              <div class="text-xs font-bold text-white">Lazuardi Malam</div>
+              <div class="text-[10px] text-sky-300">Safir & Bintang</div>
+            </div>
+          </button>
+
+          <button data-set-theme="batik" class="theme-choice-btn p-3 rounded-2xl border border-white/10 text-left flex items-center gap-3 transition-all bg-amber-950/60 hover:scale-[1.02]">
+            <span class="w-7 h-7 rounded-full bg-amber-800 border-2 border-amber-300 shadow flex-shrink-0"></span>
+            <div>
+              <div class="text-xs font-bold text-white">Batik Nusantara</div>
+              <div class="text-[10px] text-amber-300">Terracotta Kayu</div>
+            </div>
+          </button>
+
+          <button data-set-theme="ruby" class="theme-choice-btn p-3 rounded-2xl border border-white/10 text-left flex items-center gap-3 transition-all bg-rose-950/60 hover:scale-[1.02]">
+            <span class="w-7 h-7 rounded-full bg-rose-800 border-2 border-pink-300 shadow flex-shrink-0"></span>
+            <div>
+              <div class="text-xs font-bold text-white">Kraton Khilafah</div>
+              <div class="text-[10px] text-rose-300">Maroon & Rose</div>
+            </div>
+          </button>
+
+          <button data-set-theme="light" class="theme-choice-btn p-3 rounded-2xl border border-white/10 text-left flex items-center gap-3 transition-all bg-stone-200/90 text-stone-900 hover:scale-[1.02]">
+            <span class="w-7 h-7 rounded-full bg-stone-100 border-2 border-amber-600 shadow flex-shrink-0"></span>
+            <div>
+              <div class="text-xs font-bold text-stone-900">Pasir Sahil</div>
+              <div class="text-[10px] text-stone-600">Mode Terang Emas</div>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Motif Corak Pattern -->
+      <div class="mt-5">
+        <label class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-2.5">2. Motif Corak Tekstur Latar</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          
+          <button data-set-pattern="pattern-arabesque" class="pattern-choice-btn p-3 rounded-2xl border border-amber-500 bg-white/5 hover:bg-white/10 text-left flex items-center gap-2.5 transition-all">
+            <i data-lucide="compass" class="w-4 h-4 text-amber-400"></i>
+            <div>
+              <div class="text-xs font-bold text-white">Geometris Girih</div>
+              <div class="text-[10px] text-slate-400">Bintang 8 Sudut Islami</div>
+            </div>
+          </button>
+
+          <button data-set-pattern="pattern-kawung" class="pattern-choice-btn p-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-left flex items-center gap-2.5 transition-all">
+            <i data-lucide="flower" class="w-4 h-4 text-amber-400"></i>
+            <div>
+              <div class="text-xs font-bold text-white">Batik Kawung</div>
+              <div class="text-[10px] text-slate-400">Motif Tradisi Nusantara</div>
+            </div>
+          </button>
+
+          <button data-set-pattern="pattern-lattice" class="pattern-choice-btn p-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-left flex items-center gap-2.5 transition-all">
+            <i data-lucide="grid" class="w-4 h-4 text-amber-400"></i>
+            <div>
+              <div class="text-xs font-bold text-white">Mozaik Mashrabiya</div>
+              <div class="text-[10px] text-slate-400">Latticework Klasik</div>
+            </div>
+          </button>
+
+          <button data-set-pattern="pattern-damask" class="pattern-choice-btn p-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-left flex items-center gap-2.5 transition-all">
+            <i data-lucide="feather" class="w-4 h-4 text-amber-400"></i>
+            <div>
+              <div class="text-xs font-bold text-white">Damask Bunga</div>
+              <div class="text-[10px] text-slate-400">Arabesque Kerajaan</div>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Pattern Opacity Slider -->
+      <div class="mt-5">
+        <div class="flex justify-between items-center mb-1.5">
+          <label class="text-xs font-bold text-amber-400 uppercase tracking-wider">Kepekatan Corak</label>
+          <span id="opacity-val-label" class="text-xs text-slate-300 font-mono">12%</span>
+        </div>
+        <input 
+          type="range" 
+          id="pattern-opacity-range" 
+          min="2" 
+          max="35" 
+          value="12" 
+          class="w-full accent-amber-500 cursor-pointer">
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-white/10 flex justify-end">
+        <button id="theme-save-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-stone-900 font-bold text-xs uppercase tracking-wider hover:brightness-110 shadow-lg shadow-amber-500/20">
+          Terapkan Tema
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==================== MAIN HERO SECTION ==================== -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+    
+    <!-- Hero Header Banner -->
+    <section class="text-center py-8 sm:py-12 relative overflow-hidden">
+      <!-- Bismillah with Arabic typography -->
+      <div class="inline-block mx-auto mb-4 px-6 py-2 rounded-full border border-amber-500/30 bg-amber-500/10 backdrop-blur-sm">
+        <p class="font-arabic text-2xl sm:text-3xl text-amber-300 py-1" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display mt-2">
+        <span class="block text-white">Mutiara Nasehat</span>
+        <span class="shimmer-gold">Qur'an & As-Sunnah</span>
+      </h1>
+
+      <p class="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Kumpulan 32 pesan hikmah penuh makna untuk menyejukkan hati, meneguhkan keimanan, dan membimbing langkah dalam naungan ridha Allah ﷻ.
+      </p>
+
+      <!-- Quick Stats & Actions -->
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold text-slate-300">
+        <div class="flex items-center gap-2 px-4 py-2 rounded-2xl border border-white/10 bg-white/5">
+          <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i>
+          <span id="hero-total-count">32 Nasehat</span>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 rounded-2xl border border-white/10 bg-white/5">
+          <i data-lucide="layers" class="w-4 h-4 text-emerald-400"></i>
+          <span id="hero-category-count">12 Seri Topik</span>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 rounded-2xl border border-white/10 bg-white/5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i>
+          <span>Berdasar Dalil Shahih</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NASEHAT HARI INI (FEATURED CAROUSEL/CARD) ==================== -->
+    <section class="mb-12">
+      <div class="glass-card gold-frame rounded-3xl p-6 sm:p-8 relative overflow-hidden transition-all duration-500" id="daily-card-container">
+        <!-- Floating Islamic Ornament in Background -->
+        <div class="absolute -right-8 -bottom-8 w-48 h-48 opacity-10 pointer-events-none text-amber-400 font-arabic arabic-ornament text-9xl flex items-center justify-center">
+          ۞
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <span class="flex h-3 w-3 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+            </span>
+            <span class="text-xs uppercase font-extrabold tracking-widest text-amber-400">Nasehat Pilihan Hari Ini</span>
+            <span id="daily-no-badge" class="text-xs font-mono px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">#01</span>
+          </div>
+
+          <!-- Shuffle Button -->
+          <button id="shuffle-daily-btn" class="self-start md:self-auto flex items-center gap-2 px-4 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/25 text-amber-300 text-xs font-bold transition-all hover:scale-105 active:scale-95 shadow">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+            <span>Acak Nasehat Lain</span>
+          </button>
+        </div>
+
+        <!-- Featured Content -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8">
+            <span id="daily-category-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 inline-block mb-3">
+              Seri Adab Bergaul
+            </span>
+            <h2 id="daily-title" class="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-snug">
+              Pilih Sahabat yang Mendekatkanmu kepada Allah
+            </h2>
+            <p id="daily-desc" class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed italic">
+              "Jangan sampai teman yang kita genggam erat di dunia menjadi alasan penyesalan di akhirat."
+            </p>
+
+            <!-- Arabic verse preview -->
+            <div id="daily-arabic-box" class="mt-4 p-4 rounded-2xl bg-black/30 border border-amber-500/20">
+              <p id="daily-arabic" class="font-arabic arabic-prose text-xl sm:text-2xl text-amber-200 text-right" lang="ar" dir="rtl">
+                يَا وَيْلَتَىٰ لَيْتَنِي لَمْ أَتَّخِذْ فُلَانًا خَلِيلًا
+              </p>
+              <p id="daily-ref" class="mt-2 text-xs font-semibold text-amber-400 text-right">
+                QS. Al-Furqan: 28
+              </p>
+            </div>
+          </div>
+
+          <!-- Daily Card Action Buttons -->
+          <div class="lg:col-span-4 flex flex-col gap-3 justify-center">
+            <button id="daily-read-btn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-900 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 transition-all hover:scale-[1.02] active:scale-98">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span>Baca Selengkapnya</span>
+            </button>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button id="daily-copy-btn" title="Salin Teks" class="py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 flex flex-col items-center justify-center gap-1 transition-all">
+                <i data-lucide="copy" class="w-4 h-4 text-amber-400"></i>
+                <span class="text-[10px]">Salin</span>
+              </button>
+
+              <button id="daily-share-btn" title="Bagikan ke WhatsApp" class="py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 flex flex-col items-center justify-center gap-1 transition-all">
+                <i data-lucide="share-2" class="w-4 h-4 text-emerald-400"></i>
+                <span class="text-[10px]">Bagikan</span>
+              </button>
+
+              <button id="daily-card-gen-btn" title="Buat Gambar Kutipan" class="py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 flex flex-col items-center justify-center gap-1 transition-all">
+                <i data-lucide="image" class="w-4 h-4 text-sky-400"></i>
+                <span class="text-[10px]">Gambar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FILTER & SEARCH TOOLBAR ==================== -->
+    <section class="mb-8" id="daftar-nasehat">
+      
+      <!-- Category Tabs (Horizontal Scrollable) -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-3 scrollbar-none" id="category-tabs-container">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- Controls: Sort & Layout Toggle -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-slate-400">
+        <div class="flex items-center gap-2">
+          <span>Menampilkan <strong id="filter-result-count" class="text-amber-400">32</strong> Nasehat</span>
+          <span id="active-filter-badge" class="hidden px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30"></span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Sort Selector -->
+          <div class="flex items-center gap-1.5 bg-black/20 border border-white/10 rounded-xl px-2.5 py-1.5">
+            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-amber-400"></i>
+            <select id="sort-selector" class="bg-transparent text-xs text-slate-200 focus:outline-none cursor-pointer">
+              <option value="number-asc" class="bg-stone-900 text-white">Nomor (01 - 32)</option>
+              <option value="number-desc" class="bg-stone-900 text-white">Nomor (32 - 01)</option>
+              <option value="title-asc" class="bg-stone-900 text-white">Judul (A - Z)</option>
+              <option value="featured" class="bg-stone-900 text-white">Paling Populer</option>
+            </select>
+          </div>
+
+          <!-- View Mode (Grid vs List) -->
+          <div class="flex items-center bg-black/20 border border-white/10 rounded-xl p-0.5">
+            <button id="view-grid-btn" class="p-1.5 rounded-lg bg-amber-500/30 text-amber-300 transition-all" title="Tampilan Kotak">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            </button>
+            <button id="view-list-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-white transition-all" title="Tampilan Daftar">
+              <i data-lucide="list" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NASEHAT CARDS GRID ==================== -->
+    <section>
+      <div id="nasehat-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden py-16 text-center">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-4">
+          <i data-lucide="search-x" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white">Tidak ada nasehat yang cocok</h3>
+        <p class="text-sm text-slate-400 mt-1 max-w-sm mx-auto">Coba gunakan kata kunci pencarian lain atau pilih kategori yang berbeda.</p>
+        <button id="reset-filter-btn" class="mt-4 px-4 py-2 rounded-xl bg-amber-500/20 text-amber-300 font-semibold text-xs border border-amber-500/30 hover:bg-amber-500/30 transition-all">
+          Reset Filter Pencarian
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== DOA KAFARATUL MAJELIS ==================== -->
+    <section class="mt-20">
+      <div class="glass-card gold-frame rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-5">
+          <i data-lucide="book-marked" class="w-3.5 h-3.5"></i>
+          <span>Doa Kafaratul Majelis (Penutup Majelis)</span>
+        </div>
+
+        <div class="max-w-3xl mx-auto p-6 rounded-2xl bg-black/30 border border-amber-500/30 my-4">
+          <p class="font-arabic arabic-prose text-2xl sm:text-3xl text-amber-200 text-center" lang="ar" dir="rtl">
+            سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ
+          </p>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed mt-4">
+          “Maha Suci Engkau ya Allah, dan dengan memuji-Mu aku bersaksi bahwa tidak ada sesembahan yang berhak disembah kecuali Engkau. Aku memohon ampun kepada-Mu dan bertaubat kepada-Mu.”
+        </p>
+        <p class="text-xs text-amber-400 font-semibold mt-2">HR. At-Tirmidzi & Abu Dawud</p>
+
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button id="copy-kafarat-btn" class="px-5 py-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-bold flex items-center gap-2 transition-all">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Doa</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BROADCAST FOOTER INFO ==================== -->
+    <footer class="mt-14 pt-10 border-t border-white/10 text-center">
+      <div class="max-w-2xl mx-auto">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mb-3 shadow-lg">
+          <i data-lucide="send" class="w-6 h-6"></i>
+        </div>
+        <h4 class="text-lg font-bold text-white">Broadcasted by Dakwah Islam Official</h4>
+        <p class="text-sm text-emerald-300 font-medium mt-1">Istiqomah Menjalankan Qur'an dan Hadits</p>
+
+        <p class="text-xs text-slate-400 mt-4 leading-relaxed italic">
+          “Barangsiapa yang menunjukkan kepada sebuah kebaikan maka baginya seperti pahala orang yang mengerjakannya.”
+          <br><strong class="text-amber-400 font-normal">HR. Muslim</strong>
+        </p>
+
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="https://whatsapp.com/channel/0029VamRWzaFnSzCK1vHHQ1T" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-emerald-600/30 transition-all hover:scale-105">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Gabung Saluran WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="mt-8 text-xs text-slate-500 flex flex-wrap justify-center gap-4">
+          <span>&copy; 2026 Nasehat Qur'an & Sunnah</span>
+          <span>·</span>
+          <span>Domain: nasehat.onebest.my.id</span>
+          <span>·</span>
+          <a href="#" id="footer-admin-link" class="text-slate-400 hover:text-amber-300 underline">Panel Admin</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+
+  <!-- ==================== DETAIL / READING MODAL (KHUSYUK READER) ==================== -->
+  <div id="read-modal" class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+    <div class="glass-card gold-frame rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col border border-amber-500/40 relative transform scale-95 transition-transform duration-300 overflow-hidden" id="read-modal-box">
+      
+      <!-- Modal Header (Sticky) -->
+      <div class="p-4 sm:p-6 border-b border-white/10 flex items-center justify-between gap-4 bg-black/40 backdrop-blur-md flex-shrink-0">
+        <div class="flex items-center gap-3">
+          <span id="modal-no-badge" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30">#01</span>
+          <div>
+            <span id="modal-category" class="text-xs text-emerald-300 font-semibold uppercase tracking-wider">Seri Adab Bergaul</span>
+            <h3 id="modal-title" class="text-base sm:text-xl font-bold text-white line-clamp-1">Judul Nasehat</h3>
+          </div>
+        </div>
+
+        <!-- Controls: Font Size, Audio, Close -->
+        <div class="flex items-center gap-1 sm:gap-2">
+          <!-- Audio Play Chime -->
+          <button id="modal-audio-btn" title="Dengarkan Suasana Hening" class="p-2 rounded-xl hover:bg-white/10 text-amber-400">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+          
+          <!-- Font Size Adjuster -->
+          <div class="flex items-center border border-white/15 rounded-xl bg-white/5 p-0.5">
+            <button id="font-decrease-btn" class="px-2 py-1 text-xs text-slate-300 hover:text-white" title="Perkecil Font">A-</button>
+            <button id="font-increase-btn" class="px-2 py-1 text-xs text-slate-300 hover:text-white" title="Perbesar Font">A+</button>
+          </div>
+
+          <!-- Close Button -->
+          <button id="modal-close-btn" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-5 sm:p-8 overflow-y-auto space-y-6 flex-1 text-base leading-relaxed" id="modal-article-body">
+        
+        <!-- Peringatan Utama Box -->
+        <div id="modal-warning-box" class="p-5 rounded-2xl border border-amber-500/30 bg-amber-500/10 text-center">
+          <p class="text-xs uppercase font-extrabold tracking-widest text-amber-400 mb-2">Peringatan Utama</p>
+          <h4 id="modal-desc-highlight" class="text-lg sm:text-xl font-bold text-amber-200">
+            Jangan sampai teman yang kita genggam erat di dunia menjadi alasan penyesalan di akhirat.
+          </h4>
+        </div>
+
+        <!-- Ayat Qur'an Card (If any) -->
+        <div id="modal-verse-card" class="p-5 sm:p-6 rounded-2xl bg-black/40 border border-amber-500/25">
+          <div class="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">
+            <i data-lucide="book" class="w-4 h-4"></i>
+            <span>Firman Allah ﷻ</span>
+          </div>
+          <p id="modal-verse-arabic" class="font-arabic arabic-prose text-2xl sm:text-3xl text-amber-100 text-right" lang="ar" dir="rtl"></p>
+          <p id="modal-verse-ref" class="text-xs font-semibold text-amber-400 text-right mt-2 font-mono"></p>
+        </div>
+
+        <!-- Hadits Card (If any) -->
+        <div id="modal-hadits-card" class="p-5 sm:p-6 rounded-2xl bg-black/40 border border-emerald-500/25">
+          <div class="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3">
+            <i data-lucide="feather" class="w-4 h-4"></i>
+            <span>Sabda Rasulullah ﷺ</span>
+          </div>
+          <p id="modal-hadits-arabic" class="font-arabic arabic-prose text-xl sm:text-2xl text-emerald-100 text-right" lang="ar" dir="rtl"></p>
+          <p id="modal-hadits-ref" class="text-xs font-semibold text-emerald-400 text-right mt-2 font-mono"></p>
+        </div>
+
+        <!-- Full Text Paragraphs & Points -->
+        <div id="modal-paragraphs-container" class="space-y-4 text-slate-200 text-[15px] sm:text-base leading-relaxed">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Doa Penutup (If any) -->
+        <div id="modal-doa-card" class="p-5 sm:p-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 text-center">
+          <p class="text-xs uppercase font-extrabold tracking-widest text-amber-400 mb-2">Doa Permohonan</p>
+          <p id="modal-doa-arabic" class="font-arabic arabic-prose text-xl sm:text-2xl text-amber-200 text-center" lang="ar" dir="rtl"></p>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer Toolbar -->
+      <div class="p-4 sm:p-5 border-t border-white/10 bg-black/40 backdrop-blur-md flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
+        <!-- Prev & Next Navigation -->
+        <div class="flex items-center gap-2">
+          <button id="modal-prev-btn" class="px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-all">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>Sebelumnya</span>
+          </button>
+          <button id="modal-next-btn" class="px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-all">
+            <span>Berikutnya</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2">
+          <button id="modal-fav-btn" class="p-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-rose-400 transition-all" title="Simpan ke Favorit">
+            <i data-lucide="bookmark" class="w-4 h-4"></i>
+          </button>
+          <button id="modal-copy-wa-btn" class="px-3.5 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-bold flex items-center gap-1.5 transition-all">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin WA</span>
+          </button>
+          <button id="modal-gen-card-btn" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-900 text-xs font-bold flex items-center gap-1.5 transition-all shadow-md">
+            <i data-lucide="image" class="w-3.5 h-3.5"></i>
+            <span>Buat Gambar</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==================== QUOTE IMAGE GENERATOR MODAL ==================== -->
+  <div id="card-gen-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+    <div class="glass-card rounded-3xl max-w-4xl w-full border border-amber-500/40 p-5 sm:p-7 relative overflow-hidden flex flex-col md:flex-row gap-6">
+      
+      <!-- Close Button -->
+      <button id="gen-close-btn" class="absolute top-4 right-4 p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white z-20">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Canvas Preview Area -->
+      <div class="flex-1 flex flex-col items-center justify-center bg-black/40 rounded-2xl p-4 border border-white/10">
+        <canvas id="quote-canvas" class="max-h-[60vh] max-w-full rounded-xl shadow-2xl border border-amber-500/30"></canvas>
+      </div>
+
+      <!-- Controls & Settings Area -->
+      <div class="w-full md:w-80 flex flex-col justify-between space-y-4">
+        <div>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+            <span>Studio Gambar Kutipan</span>
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">Unduh gambar estetik siap dibagikan ke Story WA / Instagram.</p>
+
+          <!-- Format Ratio -->
+          <div class="mt-4">
+            <label class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">Ukuran Rasio</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="ratio-square-btn" class="py-2 rounded-xl border border-amber-500 bg-amber-500/20 text-amber-300 text-xs font-bold">
+                1:1 Persegi (Feed)
+              </button>
+              <button id="ratio-story-btn" class="py-2 rounded-xl border border-white/15 bg-white/5 text-slate-300 text-xs font-bold hover:bg-white/10">
+                9:16 Story (Status)
+              </button>
+            </div>
+          </div>
+
+          <!-- Color Theme for Image -->
+          <div class="mt-4">
+            <label class="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">Tema Warna Kartu</label>
+            <div class="grid grid-cols-4 gap-2">
+              <button data-img-theme="emerald" class="img-theme-btn h-9 rounded-xl border-2 border-amber-400 bg-emerald-900" title="Zamrud"></button>
+              <button data-img-theme="sapphire" class="img-theme-btn h-9 rounded-xl border border-white/20 bg-blue-950" title="Safir"></button>
+              <button data-img-theme="batik" class="img-theme-btn h-9 rounded-xl border border-white/20 bg-amber-950" title="Batik"></button>
+              <button data-img-theme="dark" class="img-theme-btn h-9 rounded-xl border border-white/20 bg-stone-900" title="Hitam"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download Buttons -->
+        <div class="pt-4 border-t border-white/10 space-y-2">
+          <button id="download-canvas-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-900 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/30 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Unduh Gambar (PNG)</span>
+          </button>
+          <button id="open-canvas-newtab-btn" class="w-full py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-slate-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer" title="Buka gambar penuh untuk simpan manual di HP">
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>Buka / Simpan Manual di Tab Baru</span>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==================== DIGITAL TASBIH DRAWER / MODAL ==================== -->
+  <div id="tasbih-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+    <div class="glass-card gold-frame rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center relative border border-amber-500/40 shadow-2xl">
+      <button id="tasbih-close-btn" class="absolute top-4 right-4 p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <span class="text-xs uppercase font-extrabold tracking-widest text-amber-400">Tasbih & Dzikir Digital</span>
+
+      <!-- Dzikir Selection Dropdown -->
+      <div class="mt-4">
+        <select id="tasbih-phrase-select" class="w-full py-2 px-3 rounded-xl bg-black/40 border border-white/15 text-xs text-amber-300 font-semibold focus:outline-none focus:border-amber-400">
+          <option value="سُبْحَانَ اللَّهِ">Subhanallah (سُبْحَانَ اللَّهِ)</option>
+          <option value="الْحَمْدُ لِلَّهِ">Alhamdulillah (الْحَمْدُ لِلَّهِ)</option>
+          <option value="اللَّهُ أَكْبَرُ">Allahu Akbar (اللَّهُ أَكْبَرُ)</option>
+          <option value="أَسْتَغْفِرُ اللَّهَ">Astaghfirullah (أَسْتَغْفِرُ اللَّهَ)</option>
+          <option value="لَا إِلَٰهَ إِلَّا اللَّهُ">Laa Ilaha Illallah (لَا إِلَٰهَ إِلَّا اللَّهُ)</option>
+        </select>
+      </div>
+
+      <!-- Main Counter Display -->
+      <div class="my-6">
+        <div id="tasbih-display-arabic" class="font-arabic text-3xl text-amber-200 mb-2">سُبْحَانَ اللَّهِ</div>
+        <div id="tasbih-count" class="font-display text-6xl font-extrabold text-white tracking-wider my-3 select-none">
+          0
+        </div>
+        <div class="text-xs text-slate-400">
+          Target: <span id="tasbih-target-label" class="font-bold text-amber-400">33</span> Putaran
+        </div>
+      </div>
+
+      <!-- Giant Tap Button -->
+      <button id="tasbih-tap-btn" class="w-36 h-36 mx-auto rounded-full bg-gradient-to-br from-amber-500 to-amber-700 hover:from-amber-400 hover:to-amber-600 text-stone-950 font-extrabold text-xl shadow-xl shadow-amber-500/30 flex items-center justify-center border-4 border-amber-300 active:scale-95 transition-transform select-none cursor-pointer">
+        TEKAN
+      </button>
+
+      <!-- Bottom Controls: Reset, Target Change -->
+      <div class="mt-6 flex items-center justify-center gap-4 text-xs font-semibold">
+        <button id="tasbih-reset-btn" class="px-3.5 py-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-slate-300 flex items-center gap-1.5">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset</span>
+        </button>
+        <button id="tasbih-change-target-btn" class="px-3.5 py-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-amber-400 flex items-center gap-1.5">
+          <i data-lucide="target" class="w-3.5 h-3.5"></i>
+          <span>Target: 33 / 99</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== ADMIN PANEL LOGIN MODAL ==================== -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+    <div class="glass-card gold-frame rounded-3xl p-6 sm:p-8 max-w-sm w-full relative border border-amber-500/40">
+      <button id="auth-close-btn" class="absolute top-4 right-4 p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 mb-3">
+          <i data-lucide="lock" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white">Akses Admin Panel</h3>
+        <p class="text-xs text-slate-400 mt-1">Masukkan PIN Keamanan untuk mengelola nasehat</p>
+      </div>
+
+      <form id="admin-auth-form" class="mt-6 space-y-4">
+        <div>
+          <input 
+            type="password" 
+            id="admin-pin-input" 
+            placeholder="Masukkan PIN (Default: jokam354)" 
+            class="w-full text-center tracking-widest text-lg font-bold py-3 px-4 rounded-xl bg-black/40 border border-white/20 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-500/20">
+          <p id="admin-pin-error" class="hidden text-xs text-rose-400 text-center mt-2 font-medium">PIN yang dimasukkan salah!</p>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-stone-900 font-bold text-xs uppercase tracking-wider hover:brightness-110 shadow-lg shadow-amber-500/20">
+          Buka Panel Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ==================== ADMIN PANEL DASHBOARD MODAL ==================== -->
+  <div id="admin-dashboard-modal" class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+    <div class="glass-card rounded-3xl max-w-6xl w-full h-[94vh] flex flex-col border border-amber-500/40 relative overflow-hidden">
+      
+      <!-- Admin Header -->
+      <div class="p-4 sm:p-6 border-b border-white/10 flex items-center justify-between gap-4 bg-black/50 backdrop-blur-md flex-shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <span>Admin Panel Nasehat</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Terhubung</span>
+            </h3>
+            <p class="text-xs text-slate-400">Kelola konten nasehat, cadangan data, dan tema website</p>
+          </div>
+        </div>
+
+        <!-- Header Actions: Tambah Nasehat & Logout -->
+        <div class="flex items-center gap-2">
+          <button id="admin-add-new-btn" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-900 text-xs font-bold flex items-center gap-1.5 shadow-md">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Tambah Nasehat</span>
+          </button>
+          <button id="admin-logout-btn" class="px-3.5 py-2 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Keluar</span>
+          </button>
+          <button id="admin-close-modal-btn" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs Navigation -->
+      <div class="px-6 border-b border-white/10 flex gap-6 text-xs font-bold bg-black/25 flex-shrink-0">
+        <button id="tab-btn-content" class="admin-tab-btn py-3 border-b-2 border-amber-400 text-amber-300 flex items-center gap-2">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Kelola Nasehat (<span id="admin-list-count">32</span>)</span>
+        </button>
+        <button id="tab-btn-backup" class="admin-tab-btn py-3 border-b-2 border-transparent text-slate-400 hover:text-white flex items-center gap-2">
+          <i data-lucide="database" class="w-4 h-4"></i>
+          <span>Backup & Restore JSON</span>
+        </button>
+        <button id="tab-btn-settings" class="admin-tab-btn py-3 border-b-2 border-transparent text-slate-400 hover:text-white flex items-center gap-2">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Pengaturan & PIN</span>
+        </button>
+      </div>
+
+      <!-- Tab Content Area (Scrollable) -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1">
+        
+        <!-- ================= TAB 1: KELOLA NASEHAT (CRUD TABLE) ================= -->
+        <div id="tab-content-view" class="space-y-4">
+          <!-- Filter & Search in Admin -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="relative w-full sm:w-72">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input 
+                type="text" 
+                id="admin-search-input" 
+                placeholder="Cari nasehat di admin..." 
+                class="w-full pl-10 pr-4 py-2 rounded-xl border border-white/15 bg-black/30 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
+            </div>
+
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-300">
+              <span>Status: <strong class="text-emerald-400">Tersimpan di Browser (LocalStorage)</strong></span>
+            </div>
+          </div>
+
+          <!-- Table Container -->
+          <div class="rounded-2xl border border-white/10 overflow-hidden bg-black/20">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-white/5 text-slate-400 uppercase tracking-wider text-[11px] border-b border-white/10 font-bold">
+                  <tr>
+                    <th class="py-3 px-4">No</th>
+                    <th class="py-3 px-4">Judul & Seri</th>
+                    <th class="py-3 px-4">Dalil / Rujukan</th>
+                    <th class="py-3 px-4 text-center">Status</th>
+                    <th class="py-3 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-table-body" class="divide-y divide-white/5 text-slate-200">
+                  <!-- Rendered dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB 2: BACKUP & RESTORE ================= -->
+        <div id="tab-backup-view" class="hidden max-w-2xl mx-auto space-y-6 py-4">
+          <div class="p-6 rounded-2xl bg-black/30 border border-white/10 space-y-4">
+            <div class="flex items-center gap-3 text-amber-400">
+              <i data-lucide="download" class="w-6 h-6"></i>
+              <h4 class="text-base font-bold text-white">Unduh Cadangan (Export JSON)</h4>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Unduh seluruh nasehat yang ada ke file JSON. Anda dapat menyimpannya di komputer sebagai cadangan arsip.
+            </p>
+            <button id="admin-export-json-btn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-900 font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow">
+              <i data-lucide="file-down" class="w-4 h-4"></i>
+              <span>Unduh File nasehat_backup.json</span>
+            </button>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-black/30 border border-white/10 space-y-4">
+            <div class="flex items-center gap-3 text-emerald-400">
+              <i data-lucide="upload" class="w-6 h-6"></i>
+              <h4 class="text-base font-bold text-white">Pulihkan Cadangan (Import JSON)</h4>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Unggah file JSON cadangan untuk memulihkan atau memperbarui data nasehat secara massal.
+            </p>
+            <input type="file" id="admin-import-file-input" accept=".json" class="hidden">
+            <button id="admin-import-json-btn" class="px-5 py-2.5 rounded-xl border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="file-up" class="w-4 h-4"></i>
+              <span>Pilih File JSON & Pulihkan</span>
+            </button>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-rose-950/20 border border-rose-500/30 space-y-4">
+            <div class="flex items-center gap-3 text-rose-400">
+              <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+              <h4 class="text-base font-bold text-white">Reset ke Data Asli (32 Nasehat Default)</h4>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Jika ada kesalahan atau ingin mengembalikan semua data ke 32 nasehat asli dari awal, klik tombol di bawah ini.
+            </p>
+            <button id="admin-reset-default-btn" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow">
+              <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+              <span>Reset ke 32 Nasehat Asli</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= TAB 3: PENGATURAN & PIN ================= -->
+        <div id="tab-settings-view" class="hidden max-w-xl mx-auto space-y-6 py-4">
+          <form id="admin-settings-form" class="space-y-4 p-6 rounded-2xl bg-black/30 border border-white/10">
+            <h4 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+              <i data-lucide="key" class="w-5 h-5 text-amber-400"></i>
+              <span>Ganti PIN Keamanan Admin</span>
+            </h4>
+            
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">PIN Baru (Minimal 4 Karakter)</label>
+              <input 
+                type="password" 
+                id="admin-new-pin" 
+                placeholder="Masukkan PIN baru" 
+                class="w-full py-2.5 px-3.5 rounded-xl bg-black/40 border border-white/20 text-xs text-white focus:outline-none focus:border-amber-400">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Konfirmasi PIN Baru</label>
+              <input 
+                type="password" 
+                id="admin-confirm-pin" 
+                placeholder="Ulangi PIN baru" 
+                class="w-full py-2.5 px-3.5 rounded-xl bg-black/40 border border-white/20 text-xs text-white focus:outline-none focus:border-amber-400">
+            </div>
+
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-900 font-bold text-xs uppercase tracking-wider">
+              Simpan PIN Baru
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==================== FORM TAMBAH / EDIT NASEHAT MODAL ==================== -->
+  <div id="admin-form-modal" class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+    <div class="glass-card gold-frame rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col border border-amber-500/40 relative overflow-hidden">
+      
+      <!-- Form Header -->
+      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-4 bg-black/40 backdrop-blur-md flex-shrink-0">
+        <h3 id="form-modal-title" class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="edit-3" class="w-5 h-5 text-amber-400"></i>
+          <span>Tambah Nasehat Baru</span>
+        </h3>
+        <button id="admin-form-close-btn" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Form Body (Scrollable) -->
+      <form id="nasehat-editor-form" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1 text-xs">
+        <input type="hidden" id="edit-nasehat-id" value="">
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+          <div class="sm:col-span-3">
+            <label class="block font-bold text-slate-300 mb-1">Nomor (cth: 33)</label>
+            <input type="text" id="form-input-no" required placeholder="33" class="w-full py-2.5 px-3 rounded-xl bg-black/30 border border-white/20 text-white font-mono focus:outline-none focus:border-amber-400">
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block font-bold text-slate-300 mb-1">Kategori / Seri</label>
+            <input type="text" id="form-input-seri" required placeholder="Seri Adab Bergaul" class="w-full py-2.5 px-3 rounded-xl bg-black/30 border border-white/20 text-white focus:outline-none focus:border-amber-400">
+          </div>
+          <div class="sm:col-span-5">
+            <label class="block font-bold text-slate-300 mb-1">Status Unggulan</label>
+            <label class="flex items-center gap-2 mt-2 cursor-pointer">
+              <input type="checkbox" id="form-input-featured" class="w-4 h-4 accent-amber-500 rounded">
+              <span class="text-slate-300">Tampilkan di Rekomendasi</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Judul Nasehat</label>
+          <input type="text" id="form-input-title" required placeholder="Judul Nasehat Utama" class="w-full py-2.5 px-3.5 rounded-xl bg-black/30 border border-white/20 text-white text-sm font-semibold focus:outline-none focus:border-amber-400">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Ringkasan / Peringatan Utama</label>
+          <textarea id="form-input-desc" rows="2" required placeholder="Pesan inti yang paling berkesan..." class="w-full py-2 px-3 rounded-xl bg-black/30 border border-white/20 text-white focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+
+        <!-- Ayat Al-Qur'an -->
+        <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-3">
+          <span class="font-bold text-amber-400 uppercase tracking-wider block">Dalil Al-Qur'an (Opsional)</span>
+          <div>
+            <label class="block text-slate-400 mb-1">Teks Bahasa Arab</label>
+            <input type="text" id="form-input-verse-ar" dir="rtl" placeholder="Teks Arab ayat Al-Qur'an..." class="w-full py-2 px-3 rounded-xl bg-black/40 border border-white/15 text-white font-arabic text-lg focus:outline-none focus:border-amber-400">
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Rujukan Surah & Ayat (cth: QS. Al-Furqan: 28)</label>
+            <input type="text" id="form-input-verse-ref" placeholder="QS. Al-Baqarah: 286" class="w-full py-2 px-3 rounded-xl bg-black/40 border border-white/15 text-white focus:outline-none focus:border-amber-400">
+          </div>
+        </div>
+
+        <!-- Hadits Nabawi -->
+        <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-3">
+          <span class="font-bold text-emerald-400 uppercase tracking-wider block">Hadits Nabawi (Opsional)</span>
+          <div>
+            <label class="block text-slate-400 mb-1">Teks Bahasa Arab Hadits</label>
+            <input type="text" id="form-input-hadits-ar" dir="rtl" placeholder="Teks Arab sabda Rasulullah..." class="w-full py-2 px-3 rounded-xl bg-black/40 border border-white/15 text-white font-arabic text-lg focus:outline-none focus:border-amber-400">
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Rujukan Rawi (cth: HR. Bukhari & Muslim)</label>
+            <input type="text" id="form-input-hadits-ref" placeholder="HR. At-Tirmidzi no. 2378" class="w-full py-2 px-3 rounded-xl bg-black/40 border border-white/15 text-white focus:outline-none focus:border-amber-400">
+          </div>
+        </div>
+
+        <!-- Doa Penutup -->
+        <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-3">
+          <span class="font-bold text-sky-400 uppercase tracking-wider block">Doa Penutup (Opsional)</span>
+          <input type="text" id="form-input-doa-ar" dir="rtl" placeholder="اللَّهُمَّ..." class="w-full py-2 px-3 rounded-xl bg-black/40 border border-white/15 text-white font-arabic text-lg focus:outline-none focus:border-amber-400">
+        </div>
+
+        <!-- Paragraf Penjelasan & Renungan -->
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Isi Penjelasan, Pelajaran & Renungan</label>
+          <p class="text-[11px] text-slate-400 mb-1.5">Pisahkan tiap paragraf atau poin dengan baris baru (Enter 2 kali).</p>
+          <textarea id="form-input-paragraphs" rows="6" required placeholder="Tuliskan uraian nasehat, renungan diri, atau hikmah di sini..." class="w-full py-2.5 px-3 rounded-xl bg-black/30 border border-white/20 text-white focus:outline-none focus:border-amber-400 leading-relaxed"></textarea>
+        </div>
+
+        <!-- Form Buttons -->
+        <div class="pt-4 border-t border-white/10 flex justify-end gap-3">
+          <button type="button" id="admin-form-cancel-btn" class="px-5 py-2.5 rounded-xl border border-white/15 hover:bg-white/10 text-slate-300 font-bold">
+            Batal
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-stone-900 font-bold text-xs uppercase tracking-wider hover:brightness-110 shadow-lg">
+            Simpan Nasehat
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

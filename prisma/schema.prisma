@@ -1,0 +1,241 @@
+// Prisma Schema for Sistem SKPI Politeknik PGRI Banten
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Institution {
+  id            String   @id @default(cuid())
+  name          String   @default("POLITEKNIK PGRI BANTEN")
+  skPendirian   String   @default("143/D/0/2003")
+  address       String   @db.Text
+  phone         String   @default("(0254) 8493568")
+  email         String   @default("educ@politeknikpgribanten.ac.id")
+  website       String   @default("https://politeknikpgribanten.ac.id")
+  logoUrl       String?  @db.Text
+  stampUrl      String?  @db.Text
+  directorName  String?  @default("Direktur Politeknik PGRI Banten")
+  directorNip   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  studyPrograms StudyProgram[]
+}
+
+model StudyProgram {
+  id                    String   @id @default(cuid())
+  institutionId         String
+  institution           Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  code                  String   @unique // TM, TE, MI, BD, MSDM, BMR
+  name                  String   // e.g. Teknik Mesin
+  degreeTitle           String   // e.g. Ahli Madya (D3)
+  degreeAbbr            String   // e.g. A.Md
+  level                 String   @default("D3")
+  specialization        String?  // Peminatan, e.g. Teknik Mesin
+  educationType         String   @default("Vokasi")
+  levelKkni             String   @default("Level 5")
+  admissionRequirements String   @default("SMK / SMA / MA")
+  language              String   @default("Bahasa Indonesia")
+  gradingSystem         String   @default("A= 4, B= 3, C= 2, D= 1")
+  regularDuration       String   @default("3 Tahun (6 Semester) dengan menempuh 114 SKS")
+  furtherEducation      String   @default("S1 & S1 Terapan")
+  accreditation         String   @default("Baik Sekali")
+  kaprodiName           String   @default("Ketua Program Studi")
+  kaprodiNip            String?
+  kaprodiSignatureUrl   String?  @db.Text
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  curriculums           Curriculum[]
+  students              Student[]
+  submissions           SkpiSubmission[]
+}
+
+model Curriculum {
+  id              String   @id @default(cuid())
+  studyProgramId  String
+  studyProgram    StudyProgram @relation(fields: [studyProgramId], references: [id], onDelete: Cascade)
+  name            String   // e.g. Kurikulum Berbasis KKNI
+  year            Int      @default(2020)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  learningOutcomes LearningOutcome[]
+}
+
+model LearningOutcome {
+  id            String   @id @default(cuid())
+  curriculumId  String
+  curriculum    Curriculum @relation(fields: [curriculumId], references: [id], onDelete: Cascade)
+  category      String   // KEMAMPUAN_KERJA, PENGUASAAN_PENGETAHUAN
+  content       String   @db.Text
+  orderNum      Int      @default(1)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  fullName     String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("ADMIN")
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  auditLogs    AuditLog[]
+}
+
+model Student {
+  id             String    @id @default(cuid())
+  nim            String    @unique
+  fullName       String
+  email          String    @unique
+  phone          String
+  passwordHash   String
+  studyProgramId String
+  studyProgram   StudyProgram @relation(fields: [studyProgramId], references: [id])
+  entryYear      Int
+  graduationYear Int?
+  birthPlace     String?
+  birthDate      DateTime?
+  diplomaNumber  String?
+  isActive       Boolean   @default(true)
+  lastLoginAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  submissions    SkpiSubmission[]
+}
+
+model SkpiSubmission {
+  id               String    @id @default(cuid())
+  studentId        String
+  student          Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  studyProgramId   String
+  studyProgram     StudyProgram @relation(fields: [studyProgramId], references: [id])
+  referenceNumber  String    @unique
+  status           String    @default("DRAFT") // DRAFT, SUBMITTED
+  version          Int       @default(1)
+  submittedAt      DateTime?
+  declarationAgreed Boolean  @default(false)
+  snapshotData     String?   @db.Text
+  notes            String?   @db.Text
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  achievements     StudentAchievement[]
+  organizations    StudentOrganization[]
+  certificates     StudentCertificate[]
+  internships      StudentInternship[]
+  finalProjects    FinalProject[]
+  files            SubmissionFile[]
+  documents        SkpiDocument[]
+}
+
+model StudentAchievement {
+  id           String         @id @default(cuid())
+  submissionId String
+  submission   SkpiSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  name         String
+  event        String?
+  level        String         @default("Lokal") // Lokal, Regional, Nasional, Internasional
+  organizer    String
+  year         Int
+  description  String?        @db.Text
+  fileUrl      String?        @db.Text
+  createdAt    DateTime       @default(now())
+}
+
+model StudentOrganization {
+  id           String         @id @default(cuid())
+  submissionId String
+  submission   SkpiSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  name         String
+  position     String
+  period       String
+  description  String?        @db.Text
+  fileUrl      String?        @db.Text
+  createdAt    DateTime       @default(now())
+}
+
+model StudentCertificate {
+  id                String         @id @default(cuid())
+  submissionId      String
+  submission        SkpiSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  name              String
+  issuer            String
+  certificateNumber String?
+  issueDate         DateTime?
+  validUntil        DateTime?
+  fileUrl           String?        @db.Text
+  createdAt         DateTime       @default(now())
+}
+
+model StudentInternship {
+  id           String         @id @default(cuid())
+  submissionId String
+  submission   SkpiSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  companyName  String
+  location     String?
+  period       String
+  description  String?        @db.Text
+  fileUrl      String?        @db.Text
+  createdAt    DateTime       @default(now())
+}
+
+model FinalProject {
+  id           String         @id @default(cuid())
+  submissionId String
+  submission   SkpiSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  title        String         @db.Text
+  summary      String?        @db.Text
+  year         Int?
+  fileUrl      String?        @db.Text
+  createdAt    DateTime       @default(now())
+}
+
+model SubmissionFile {
+  id           String         @id @default(cuid())
+  submissionId String
+  submission   SkpiSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  originalName String
+  fileName     String
+  fileSize     Int
+  mimeType     String
+  category     String         @default("OTHER") // ACHIEVEMENT, CERTIFICATE, INTERNSHIP, FINAL_PROJECT, OTHER
+  filePath     String         @db.Text
+  createdAt    DateTime       @default(now())
+}
+
+model SkpiDocument {
+  id             String         @id @default(cuid())
+  submissionId   String
+  submission     SkpiSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  documentNumber String
+  version        Int            @default(1)
+  filePath       String?        @db.Text
+  fileUrl        String?        @db.Text
+  fileSize       Int?
+  generatedAt    DateTime       @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  adminId    String?
+  admin      Admin?   @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  action     String
+  targetType String
+  targetId   String?
+  details    String?  @db.Text
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+}

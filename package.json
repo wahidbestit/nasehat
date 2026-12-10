@@ -1,0 +1,11 @@
+{
+  "name": "nasehat",
+  "version": "1.0.0",
+  "description": "Mutiara Nasehat Qur'an & Sunnah Web",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Wahid",
+  "license": "ISC"
+}
